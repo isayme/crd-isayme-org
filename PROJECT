@@ -8,4 +8,14 @@ layout:
 - go.kubebuilder.io/v4
 projectName: crd-isayme-org
 repo: github.com/crd-isayme-org
+resources:
+- api:
+    crdVersion: v1
+    namespaced: true
+  controller: true
+  domain: isayme.org
+  group: crd
+  kind: AppGateway
+  path: github.com/crd-isayme-org/api/v1beta
+  version: v1beta
 version: "3"
