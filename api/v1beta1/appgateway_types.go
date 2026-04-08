@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-package v1beta
+package v1beta1
 
 import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -24,18 +24,43 @@ import (
 // NOTE: json tags are required.  Any new fields you add must have json tags for the fields to be serialized.
 
 // AppGatewaySpec defines the desired state of AppGateway
+// +kubebuilder:printcolumn:name="Replicas",type=integer,JSONPath=`.spec.replicas`
 type AppGatewaySpec struct {
 	// INSERT ADDITIONAL SPEC FIELDS - desired state of cluster
 	// Important: Run "make" to regenerate code after modifying this file
 	// The following markers will use OpenAPI v3 schema to validate the value
 	// More info: https://book.kubebuilder.io/reference/markers/crd-validation.html
 
-	// foo is an example field of AppGateway. Edit appgateway_types.go to remove/update
-	// +optional
-	Foo *string `json:"foo,omitempty"`
+	Deployment DeploymentSpec `json:"deployment,omitempty"`
+
+	// ServiceName string             `json:"serviceName,omitempty"`
+	Service ServiceSpec `json:"service,omitempty"`
+}
+
+type DeploymentSpec struct {
+	Name       string          `json:"name,omitempty"`
+	Replicas   int32           `json:"replicas,omitempty"`
+	Containers []ContainerSpec `json:"containers,omitempty"`
+}
+
+type ContainerSpec struct {
+	Name  string `json:"name,omitempty"`
+	Image string `json:"image,omitempty"`
+}
+
+type ServiceSpec struct {
+	Name  string            `json:"name,omitempty"`
+	Ports []ServicePortSpec `json:"ports,omitempty"`
+}
+
+type ServicePortSpec struct {
+	Name       string `json:"name,omitempty"`
+	Port       int32  `json:"port,omitempty"`
+	TargetPort int32  `json:"targetPort,omitempty"`
 }
 
 // AppGatewayStatus defines the observed state of AppGateway.
+// +kubebuilder:printcolumn:name="Ready",type=bool,JSONPath=`.status.ready`
 type AppGatewayStatus struct {
 	// INSERT ADDITIONAL STATUS FIELD - define observed state of cluster
 	// Important: Run "make" to regenerate code after modifying this file
@@ -56,6 +81,9 @@ type AppGatewayStatus struct {
 	// +listMapKey=type
 	// +optional
 	Conditions []metav1.Condition `json:"conditions,omitempty"`
+
+	// Status string `json:"status,omitempty"`
+	Ready bool `json:"ready,omitempty"`
 }
 
 // +kubebuilder:object:root=true

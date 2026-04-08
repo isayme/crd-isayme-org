@@ -1,8 +1,8 @@
-# crd-isayme-org
-// TODO(user): Add simple overview of use/purpose
+# About
+A toy K8s CRD for self use.
 
 ## Description
-// TODO(user): An in-depth paragraph about your project and overview of use
+Deploy a app service to k8s with CRD, auto maintain Deployment/Service/HTTPRoute.
 
 ## Getting Started
 

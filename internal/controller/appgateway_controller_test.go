@@ -27,7 +27,7 @@ import (
 
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	crdv1beta "github.com/crd-isayme-org/api/v1beta"
+	crdv1beta1 "github.com/crd-isayme-org/api/v1beta1"
 )
 
 var _ = Describe("AppGateway Controller", func() {
@@ -40,13 +40,13 @@ var _ = Describe("AppGateway Controller", func() {
 			Name:      resourceName,
 			Namespace: "default", // TODO(user):Modify as needed
 		}
-		appgateway := &crdv1beta.AppGateway{}
+		appgateway := &crdv1beta1.AppGateway{}
 
 		BeforeEach(func() {
 			By("creating the custom resource for the Kind AppGateway")
 			err := k8sClient.Get(ctx, typeNamespacedName, appgateway)
 			if err != nil && errors.IsNotFound(err) {
-				resource := &crdv1beta.AppGateway{
+				resource := &crdv1beta1.AppGateway{
 					ObjectMeta: metav1.ObjectMeta{
 						Name:      resourceName,
 						Namespace: "default",
@@ -59,7 +59,7 @@ var _ = Describe("AppGateway Controller", func() {
 
 		AfterEach(func() {
 			// TODO(user): Cleanup logic after each test, like removing the resource instance.
-			resource := &crdv1beta.AppGateway{}
+			resource := &crdv1beta1.AppGateway{}
 			err := k8sClient.Get(ctx, typeNamespacedName, resource)
 			Expect(err).NotTo(HaveOccurred())
 

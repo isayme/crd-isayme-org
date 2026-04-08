@@ -35,7 +35,7 @@ import (
 	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 	"sigs.k8s.io/controller-runtime/pkg/webhook"
 
-	crdv1beta "github.com/crd-isayme-org/api/v1beta"
+	crdv1beta1 "github.com/crd-isayme-org/api/v1beta1"
 	"github.com/crd-isayme-org/internal/controller"
 	// +kubebuilder:scaffold:imports
 )
@@ -48,7 +48,7 @@ var (
 func init() {
 	utilruntime.Must(clientgoscheme.AddToScheme(scheme))
 
-	utilruntime.Must(crdv1beta.AddToScheme(scheme))
+	utilruntime.Must(crdv1beta1.AddToScheme(scheme))
 	// +kubebuilder:scaffold:scheme
 }
 

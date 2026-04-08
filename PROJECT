@@ -16,6 +16,6 @@ resources:
   domain: isayme.org
   group: crd
   kind: AppGateway
-  path: github.com/crd-isayme-org/api/v1beta
-  version: v1beta
+  path: github.com/crd-isayme-org/api/v1beta1
+  version: v1beta1
 version: "3"

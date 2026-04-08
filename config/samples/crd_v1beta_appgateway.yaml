@@ -1,4 +1,4 @@
-apiVersion: crd.isayme.org/v1beta
+apiVersion: crd.isayme.org/v1beta1
 kind: AppGateway
 metadata:
   labels:
